@@ -750,7 +750,7 @@ body.no-scroll {
 /* --- THE LETTER CARD --- */
 .letter-card {
   width: 100%;
-  max-width: 550px;
+  max-width: 650px;
   padding: 45px 50px;
   border-radius: 15px;
   border-color: rgba(255, 255, 255, 0.05);
@@ -814,6 +814,7 @@ body.no-scroll {
   max-height: 350px;
   overflow-y: auto;
   padding-right: 10px;
+  overflow-wrap: break-word;
 }
 
 .letter-body::-webkit-scrollbar {

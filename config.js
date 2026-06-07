@@ -141,7 +141,7 @@ export const CONFIG = {
 
   Kamu tuh orang yang paling aku CINTAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA.
 
-  Kamu adalah bukti aku terus berusaha buat jadi yang terbaik, terbaik buat keluarga kamu maupun aku sendiri. Aku selalu nyeritain hal-hal baik ke orang sekitar aku, ke keluarga aku. aku paling suka kalo ditanya kapan nikah wkwkwkw, walau disisi lain itu juga jadi penyemangat aku buar selalu berjuang biar cepet terealisasi.
+  Kamu adalah bukti aku terus berusaha buat jadi yang terbaik, terbaik buat keluarga kamu maupun aku sendiri. Aku selalu nyeritain hal-hal baik ke orang sekitar aku, ke keluarga aku. aku paling suka kalo ditanya kapan nikah wkwkwkw, walau disisi lain itu juga jadi penyemangat aku buat selalu berjuang biar cepet terealisasi.
   
   Terima kasih yahh udah selalu ada, semangat juga baik buat aku juga orang disekitar kamu. I LOVE YOUUUUUUUUU SE-UNIVERSEEEEE....
 

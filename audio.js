@@ -6,6 +6,7 @@ class AudioController {
     this.isPlaying = false;
     this.volumeTarget = 0.5;
     this.fadeTimer = null;
+    this.fireworkAudio = null;
 
     if (this.audio) {
       this.audio.volume = 0; // Start at zero for fade-in
@@ -44,6 +45,7 @@ class AudioController {
         this.audio.pause();
         this.isPlaying = false;
         this.updateUI();
+        this.stopFireworkLoop();
       });
     } else {
       this.audio.play()
@@ -51,7 +53,31 @@ class AudioController {
           this.isPlaying = true;
           this.fadeIn(0.5);
           this.updateUI();
+          // Resume firework audio if we are in the cake section and candles are blown
+          if (window.mainController && window.mainController.isCakeBlown) {
+            const currentSec = window.mainController.sections[window.mainController.currentSectionIndex];
+            if (currentSec && currentSec.id === 'cake-section') {
+              this.startFireworkLoop();
+            }
+          }
         });
+    }
+  }
+
+  startFireworkLoop() {
+    if (!this.fireworkAudio) {
+      this.fireworkAudio = new Audio('https://assets.mixkit.co/active_storage/sfx/1689/1689-preview.mp3');
+      this.fireworkAudio.volume = 0.6;
+      this.fireworkAudio.loop = true;
+    }
+    if (this.isPlaying) {
+      this.fireworkAudio.play().catch(err => console.warn("Firework SFX blocked:", err));
+    }
+  }
+
+  stopFireworkLoop() {
+    if (this.fireworkAudio) {
+      this.fireworkAudio.pause();
     }
   }
 

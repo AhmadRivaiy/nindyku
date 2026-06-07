@@ -364,10 +364,12 @@ class MainController {
       } else {
         // If already blown, keep volume up
         audioController.fadeTo(0.75, 1.5);
+        audioController.startFireworkLoop();
       }
     } else {
       // Normal volume for other sections
       audioController.fadeTo(0.5, 1.5);
+      audioController.stopFireworkLoop();
     }
   }
 
@@ -404,7 +406,7 @@ class MainController {
     audioController.start();
 
     // Check if in development mode to skip intro sequence
-    if (!import.meta.env.DEV) {
+    if (import.meta.env.DEV) {
       document.getElementById('enter-overlay').classList.add('hidden');
       this.universe.camera.position.set(0, 0, 120);
       this.unlockScrollJourney();
@@ -782,14 +784,7 @@ class MainController {
     this.universe.extinguishCandles();
 
     // 2. Play firework sound effect
-    if (!this.fireworkAudio) {
-      this.fireworkAudio = new Audio('https://assets.mixkit.co/active_storage/sfx/1689/1689-preview.mp3');
-      this.fireworkAudio.volume = 0.6;
-      this.fireworkAudio.loop = true;
-    }
-    if (audioController.isPlaying) {
-      this.fireworkAudio.play().catch(err => console.warn("Firework SFX blocked:", err));
-    }
+    audioController.startFireworkLoop();
 
     // 3. Fade music volume UP to 0.75 for grand finale
     audioController.fadeTo(0.75, 2.0);
@@ -1079,9 +1074,9 @@ class MainController {
     this.isFinalActive = false;
 
     // Stop firework SFX
-    if (this.fireworkAudio) {
-      this.fireworkAudio.pause();
-      this.fireworkAudio.currentTime = 0;
+    audioController.stopFireworkLoop();
+    if (audioController.fireworkAudio) {
+      audioController.fireworkAudio.currentTime = 0;
     }
 
     // Hide 22 Points
@@ -1171,5 +1166,5 @@ class MainController {
 
 // Instantiate on load
 window.addEventListener('DOMContentLoaded', () => {
-  new MainController();
+  window.mainController = new MainController();
 });
