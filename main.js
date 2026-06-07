@@ -406,12 +406,12 @@ class MainController {
     audioController.start();
 
     // Check if in development mode to skip intro sequence
-    if (import.meta.env.DEV) {
-      document.getElementById('enter-overlay').classList.add('hidden');
-      this.universe.camera.position.set(0, 0, 120);
-      this.unlockScrollJourney();
-      return;
-    }
+    // if (import.meta.env.DEV) {
+    //   document.getElementById('enter-overlay').classList.add('hidden');
+    //   this.universe.camera.position.set(0, 0, 120);
+    //   this.unlockScrollJourney();
+    //   return;
+    // }
 
     // Fade out start screen
     gsap.to('#enter-overlay', {
