@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>22 Light Years of Beautiful Existence — Happy Birthday Nabila</title>
+  <meta name="description"
+    content="An interactive 3D cinematic space journey celebrating 22 beautiful years of existence. Created with love.">
+
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Share+Tech+Mono&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <!-- Fixed WebGL Background Canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Sound Toggle Button (Top Right, persistent) -->
+  <button id="sound-toggle" class="sound-btn glass hidden" aria-label="Toggle Sound">
+    <span class="icon">🔊</span>
+    <span class="text">SOUND ON</span>
+  </button>
+
+  <!-- Custom Cinematic Scroll Indicator (Bottom Center, persistent) -->
+  <div id="scroll-indicator" class="scroll-indicator hidden">
+    <span class="scroll-text">Scroll to travel through light years</span>
+    <div class="scroll-line">
+      <div class="scroll-bullet"></div>
+    </div>
+  </div>
+
+  <!-- 1. START/ENTER EXPERIENCE OVERLAY (Browser safety for autoplay audio) -->
+  <div id="enter-overlay" class="overlay active">
+    <div class="overlay-content">
+      <h3 class="subtitle glow-text">A COSMIC JOURNEY</h3>
+      <h1 class="main-title">22 Light Years of Beautiful Existence</h1>
+      <p class="description">
+        For your 22nd birthday, we embark on a flight across space and time. A journey through memories, stars, and
+        cosmic wonders created just for you.
+      </p>
+      <button id="enter-btn" class="enter-btn">
+        <span class="btn-shine"></span>
+        <span class="btn-text">Begin Journey</span>
+      </button>
+      <p class="audio-note">🔊 Put on headphones for the full cinematic experience</p>
+    </div>
+
+    <!-- Twinkling stars background behind starting screen -->
+    <div class="intro-starfield"></div>
+  </div>
+
+  <!-- 2. CINEMATIC TEXT INTRO TIMELINE OVERLAYS (Fades in sequence before user scroll control is unlocked) -->
+  <div id="intro-narrative" class="overlay hidden">
+    <div class="narrative-step" id="narrative-1">June 8</div>
+    <div class="narrative-step" id="narrative-2">22 years ago...</div>
+    <div class="narrative-step" id="narrative-3">The universe created something extraordinary.</div>
+    <div class="narrative-step" id="narrative-4">Happy Birthday</div>
+    <div class="narrative-step" id="narrative-5">
+      <span class="her-name-reveal">Cindy</span>
+      <span class="her-last-name-reveal">SANTIKA SARI</span>
+      <span class="glow-halo"></span>
+    </div>
+  </div>
+
+  <!-- 3. SCROLL STORY CONTAINER (HTML milestones corresponding to 3D scene changes) -->
+  <main id="scroll-container">
+
+    <!-- Section 1: Hero Scene -->
+    <section class="scroll-section" id="hero-section">
+      <div class="section-content text-center">
+        <h2 class="section-title fade-in-up">"22 Light Years of Beautiful Existence"</h2>
+        <p class="section-desc fade-in-up">Every star in this sky represents a moment, a memory, or a reason you are
+          loved. Scroll down to navigate the galaxy.</p>
+      </div>
+    </section>
+
+    <!-- Section 2: Constellation of Memories -->
+    <section class="scroll-section" id="memories-section">
+      <div class="section-content">
+        <div class="narrative-left">
+          <span class="section-label">Milestone I</span>
+          <h2 class="section-title">Constellation of Memories</h2>
+          <p class="section-desc">
+            Hover and click on the 12 glowing celestial anchors in the constellation grid to recall the chapters of our
+            journey.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: The Orbit of Reasons -->
+    <section class="scroll-section" id="reasons-section">
+      <div class="section-content">
+        <div class="narrative-right">
+          <span class="section-label">Milestone II</span>
+          <h2 class="section-title">The Orbit of Reasons</h2>
+          <p class="section-desc">
+            A solar system composed of 22 planetary structures revolving around a central star. Click on each orbiting
+            world to reveal the reasons my gravity belongs to you.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Cosmic Message System -->
+    <section class="scroll-section" id="messages-section">
+      <!-- Standard narrative text is kept small; messages will float procedurally across the screen -->
+      <div class="section-content text-center">
+        <span class="section-label">Milestone III</span>
+        <h2 class="section-title">Cosmic Whispers</h2>
+        <p class="section-desc">Listen closely to the words floating in the cosmic currents...</p>
+      </div>
+    </section>
+
+    <!-- Section 5: Love Detector (Scanner screen) -->
+    <section class="scroll-section" id="detector-section">
+      <div class="section-content flex-center">
+        <div class="scanner-card glass" id="scanner-card">
+          <!-- <div class="scanner-header">
+            <span class="scan-status-dot green"></span>
+            <span class="scan-title">SYSTEM SCANNER V2.2</span>
+          </div>
+
+          <div class="scanner-view">
+            <div class="scan-line"></div>
+            <div class="scanner-reticle"></div>
+            <div class="scan-grid"></div>
+            <div class="scan-results" id="scan-progress-text">READY TO SCAN TARGET</div>
+          </div>
+
+          <div class="scanner-controls">
+            <button id="scan-btn" class="scan-btn">
+              <span>SCAN TARGET</span>
+            </button>
+          </div>
+
+          <div class="scanner-results-container hidden" id="scanner-results">
+            <div class="result-row">
+              <span class="label">Target:</span>
+              <span class="value uppercase-text font-accent font-gold" id="target-name-val">Nabila</span>
+            </div>
+            <div class="result-row">
+              <span class="label">Beauty Level:</span>
+              <span class="value error-val font-accent glow-red">ERROR: LIMIT EXCEEDED</span>
+            </div>
+            <div class="result-row">
+              <span class="label">Cuteness Index:</span>
+              <span class="value font-accent">999,999,999%</span>
+            </div>
+            <div class="result-row font-accent">
+              <span class="label">Ability to Make Me Smile:</span>
+              <span class="value font-gold">INFINITE</span>
+            </div>
+            <div class="result-row">
+              <span class="label">System Status:</span>
+              <span class="value font-accent pulsing-red">HOPELESSLY IN LOVE</span>
+            </div>
+          </div> -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Celestial Cake -->
+    <section class="scroll-section" id="cake-section">
+      <div class="section-content flex-center">
+        <div class="cake-ui-overlay glass" id="cake-ui-overlay">
+          <!-- <h2 class="cake-title font-accent font-gold">A Celestial Platform</h2>
+          <p class="cake-desc">A magnificent birthday cake created out of starshine, adorned with 22 glowing flames.</p> -->
+          <button id="blow-candles-btn" class="blow-btn">
+            <span class="btn-shine"></span>
+            <span class="btn-text">BLOW OUT THE CANDLES</span>
+          </button>
+          <div id="wish-prompt" class="wish-prompt hidden">
+            <h3 class="glow-text text-gold">Make a Wish ❤️</h3>
+            <p>Scroll down to witness the universe celebrate you...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Letter Among the Stars -->
+    <section class="scroll-section" id="letter-section">
+      <div class="section-content flex-center">
+        <div class="letter-card glass" id="letter-card">
+          <div class="letter-border-glow"></div>
+          <div class="letter-header">
+            <span class="letter-stamp">★ 22 ★</span>
+            <h3 id="letter-title-text">A Letter Written in the Stars</h3>
+          </div>
+          <div class="letter-body" id="letter-body-text">
+            <!-- Loaded dynamically from config -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 8: Final Scene -->
+    <section class="scroll-section" id="final-section">
+      <div class="section-content flex-center text-center">
+        <div id="final-quotes-container" class="final-quotes-container">
+          <h1 id="final-birthday-heading" class="final-heading hidden">HAPPY BIRTHDAY <br><span
+              class="her-name-final">NABILA</span></h1>
+          <p id="final-subquote-1" class="final-subquote hidden">"Of all the stars in the universe..."</p>
+          <p id="final-subquote-2" class="final-subquote hidden">"My favorite one is still you."</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 4. FLOATING INTERACTIVE POPUP MODAL (Shared template for Memory and Reason reveals) -->
+  <div id="popup-modal" class="popup-modal glass hidden">
+    <button class="close-popup-btn" id="close-popup-btn" aria-label="Close details">&times;</button>
+    <div class="popup-content">
+      <div class="popup-image-container">
+        <!-- Generates beautiful glowing dynamic space visual backgrounds for each popup -->
+        <div class="popup-star-bg"></div>
+        <div class="popup-image-placeholder" id="popup-img-container">
+          <span class="constellation-symbol">✦</span>
+          <img id="popup-custom-img" class="hidden" src="" alt="Custom Visual"
+            style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+        </div>
+      </div>
+      <div class="popup-details">
+        <span class="popup-date" id="popup-date-el">Date</span>
+        <h3 class="popup-title font-accent font-gold" id="popup-title-el">Memory Title</h3>
+        <p class="popup-description" id="popup-description-el">Detailed description of the memory or reason why I love
+          you.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. FINAL REPLAY/END OVERLAY (Hidden by default) -->
+  <div id="replay-overlay" class="overlay hidden">
+    <div class="overlay-content glass">
+      <h3 class="subtitle glow-text">THE COSMOS ALIGNS</h3>
+      <h1 class="main-title" style="font-size: 2.2rem; margin-bottom: 20px;">The Journey Continues</h1>
+      <p class="description" style="font-size: 0.95rem; margin-bottom: 30px; opacity: 0.8;">
+        Every moment with you is a new orbit of happiness. Of all the coordinates in the universe, I am glad mine
+        crossed with yours.
+      </p>
+      <button id="replay-btn" class="enter-btn">
+        <span class="btn-shine"></span>
+        <span class="btn-text">Replay Journey</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Background Ambient Space Sound Source -->
+  <audio id="bg-audio" loop preload="auto">
+    <!-- Hans Zimmer inspired license-free ambient track hosted on archive.org or relative path -->
+    <source src="https://is3.cloudhost.id/pemudait-bucket/keshi-beside-you.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Script entries -->
+  <script type="module" src="./main.js"></script>
+</body>
+
+</html>
