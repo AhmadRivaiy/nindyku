@@ -6,11 +6,11 @@ class AudioController {
     this.isPlaying = false;
     this.volumeTarget = 0.5;
     this.fadeTimer = null;
-    
+
     if (this.audio) {
       this.audio.volume = 0; // Start at zero for fade-in
     }
-    
+
     this.setupListeners();
   }
 
@@ -22,7 +22,7 @@ class AudioController {
 
   start() {
     if (!this.audio) return;
-    
+
     // Attempt play
     this.audio.play()
       .then(() => {
@@ -38,7 +38,7 @@ class AudioController {
 
   toggle() {
     if (!this.audio) return;
-    
+
     if (this.isPlaying) {
       this.fadeOut(0.5, () => {
         this.audio.pause();
@@ -57,22 +57,22 @@ class AudioController {
 
   fadeTo(targetVolume, duration = 1, callback = null) {
     if (!this.audio) return;
-    
+
     if (this.fadeTimer) {
       clearInterval(this.fadeTimer);
       this.fadeTimer = null;
     }
-    
+
     let currentVol = this.audio.volume;
     const steps = 20;
     const interval = (duration * 1000) / steps;
     const stepAmount = (targetVolume - currentVol) / steps;
-    
+
     let count = 0;
     this.fadeTimer = setInterval(() => {
       currentVol += stepAmount;
       count++;
-      
+
       if (count >= steps) {
         this.audio.volume = targetVolume;
         clearInterval(this.fadeTimer);
@@ -94,17 +94,17 @@ class AudioController {
 
   playFireworkSfx() {
     if (!this.isPlaying) return;
-    const sfx = new Audio('https://raw.githubusercontent.com/Vannn03/Happy-Birthday/main/Firework%20Sound%20Effect%20No%20Copyright%20Sound.mp3');
+    const sfx = new Audio('https://assets.mixkit.co/active_storage/sfx/1689/1689-preview.mp3');
     sfx.volume = 0.55;
     sfx.play().catch(err => console.warn("Firework SFX autoplay blocked:", err));
   }
 
   updateUI() {
     if (!this.toggleBtn) return;
-    
+
     const icon = this.toggleBtn.querySelector('.icon');
     const text = this.toggleBtn.querySelector('.text');
-    
+
     if (this.isPlaying) {
       icon.textContent = '🔊';
       text.textContent = 'SOUND ON';

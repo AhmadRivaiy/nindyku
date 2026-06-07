@@ -271,30 +271,57 @@ export class Universe3D {
       side: THREE.DoubleSide
     });
 
+    const photoStarGeo = new THREE.CircleGeometry(1.4, 32);
+    const photoFrameGeo = new THREE.RingGeometry(1.4, 1.55, 32);
+
     points3D.forEach((p, idx) => {
       const memory = memoriesData[idx];
+      let starMesh;
 
-      const starMat = new THREE.MeshStandardMaterial({
-        color: 0xffd9b3,
-        emissive: 0xe5bda6,
-        emissiveIntensity: 1.5,
-        roughness: 0.1,
-        metalness: 0.9
-      });
+      if (memory.image) {
+        const customTexture = new THREE.TextureLoader().load(memory.image);
+        const photoMat = new THREE.MeshBasicMaterial({
+          map: customTexture,
+          side: THREE.DoubleSide
+        });
+        starMesh = new THREE.Mesh(photoStarGeo, photoMat);
 
-      const starMesh = new THREE.Mesh(starGeo, starMat);
+        starMesh.userData = {
+          type: 'memory',
+          index: idx,
+          data: memory,
+          originalScale: 1.0
+        };
+
+        // Add a rotating halo ring around each photo frame
+        const frameMesh = new THREE.Mesh(photoFrameGeo, ringMat);
+        frameMesh.userData = { isRing: true };
+        starMesh.add(frameMesh);
+      } else {
+        const starMat = new THREE.MeshStandardMaterial({
+          color: 0xffd9b3,
+          emissive: 0xe5bda6,
+          emissiveIntensity: 1.5,
+          roughness: 0.1,
+          metalness: 0.9
+        });
+        starMesh = new THREE.Mesh(starGeo, starMat);
+
+        starMesh.userData = {
+          type: 'memory',
+          index: idx,
+          data: memory,
+          originalScale: 1.0,
+          originalEmissive: 1.5
+        };
+
+        // Add a rotating halo ring around each primary star
+        const ringMesh = new THREE.Mesh(ringGeo, ringMat);
+        ringMesh.userData = { isRing: true };
+        starMesh.add(ringMesh);
+      }
+
       starMesh.position.copy(p);
-      starMesh.userData = {
-        type: 'memory',
-        index: idx,
-        data: memory,
-        originalScale: 1.0
-      };
-
-      // Add a rotating halo ring around each primary star
-      const ringMesh = new THREE.Mesh(ringGeo, ringMat);
-      ringMesh.userData = { isRing: true };
-      starMesh.add(ringMesh);
 
       // Add local point light for glowing scene elements
       const localLight = new THREE.PointLight(0xffd9b3, 0.4, 25);
@@ -805,12 +832,17 @@ export class Universe3D {
     const deltaTime = Math.min(this.clock.getDelta(), 0.1);
     const elapsed = this.clock.getElapsedTime();
 
-    // 1. Animate Constellation halos
+    // 1. Animate Constellation halos and billboard photo stars
     this.constellationStars.forEach(star => {
       const ring = star.children.find(c => c.userData.isRing);
       if (ring) {
         ring.rotation.z += 0.8 * deltaTime;
         ring.rotation.x += 0.3 * deltaTime;
+      }
+
+      // If this memory star is a flat photo circle, make it billboarded to face the camera
+      if (star.userData.data && star.userData.data.image) {
+        star.lookAt(this.camera.position);
       }
     });
 
@@ -942,10 +974,11 @@ export class Universe3D {
         document.body.style.cursor = 'pointer';
 
         // Animate hover scale up
-        const targetScale = this.showPhotos ? 1.4 : 2.0; // Slightly smaller hover scale for photos to avoid overlaps
+        const isPhoto = (hitObj.userData.data && hitObj.userData.data.image) || (this.showPhotos && hitObj.userData.type === 'reason');
+        const targetScale = isPhoto ? 1.4 : 2.0; // Slightly smaller hover scale for photos to avoid overlaps
         hitObj.scale.set(targetScale, targetScale, targetScale);
         
-        if (hitObj.userData.type === 'reason' && hitObj.material.emissiveIntensity !== undefined) {
+        if (hitObj.material && hitObj.material.emissiveIntensity !== undefined) {
           hitObj.material.emissiveIntensity = 2.0;
         }
       }
@@ -959,8 +992,8 @@ export class Universe3D {
       const origScale = this.hoveredObj.userData.originalScale;
       this.hoveredObj.scale.set(origScale, origScale, origScale);
       
-      if (this.hoveredObj.userData.type === 'reason' && this.hoveredObj.material.emissiveIntensity !== undefined) {
-        this.hoveredObj.material.emissiveIntensity = this.hoveredObj.userData.originalEmissive;
+      if (this.hoveredObj.material && this.hoveredObj.material.emissiveIntensity !== undefined) {
+        this.hoveredObj.material.emissiveIntensity = this.hoveredObj.userData.originalEmissive !== undefined ? this.hoveredObj.userData.originalEmissive : 0.65;
       }
       this.hoveredObj = null;
       document.body.style.cursor = 'default';

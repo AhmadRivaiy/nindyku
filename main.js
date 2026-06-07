@@ -118,7 +118,8 @@ class MainController {
         date: data.date,
         title: data.title,
         description: data.description,
-        isMemory: true
+        isMemory: true,
+        imageUrl: data.image || null
       });
 
       // Trigger a small burst of stardust fireworks at the star's coordinate
@@ -399,6 +400,17 @@ class MainController {
   }
 
   startIntroSequence() {
+    // Start background music
+    audioController.start();
+
+    // Check if in development mode to skip intro sequence
+    if (!import.meta.env.DEV) {
+      document.getElementById('enter-overlay').classList.add('hidden');
+      this.universe.camera.position.set(0, 0, 120);
+      this.unlockScrollJourney();
+      return;
+    }
+
     // Fade out start screen
     gsap.to('#enter-overlay', {
       opacity: 0,
@@ -407,9 +419,6 @@ class MainController {
         document.getElementById('enter-overlay').classList.add('hidden');
       }
     });
-
-    // Start background music
-    audioController.start();
 
     // Display narrative overlay step-by-step
     const narrativeContainer = document.getElementById('intro-narrative');
@@ -565,7 +574,7 @@ class MainController {
     this.sections.forEach((section) => {
       const id = section.id;
       if (id === 'hero-section') return; // Skip hero since we start there
-      
+
       const config = sectionCameraConfigs[id];
       if (config) {
         this.scrollTimeline.to(this.cameraParams, {
@@ -578,7 +587,7 @@ class MainController {
           ease: config.ease,
           duration: config.transDur
         });
-        
+
         if (config.pauseDur > 0) {
           this.scrollTimeline.to(this.cameraParams, {
             duration: config.pauseDur
@@ -774,7 +783,7 @@ class MainController {
 
     // 2. Play firework sound effect
     if (!this.fireworkAudio) {
-      this.fireworkAudio = new Audio('https://raw.githubusercontent.com/Vannn03/Happy-Birthday/main/Firework%20Sound%20Effect%20No%20Copyright%20Sound.mp3');
+      this.fireworkAudio = new Audio('https://assets.mixkit.co/active_storage/sfx/1689/1689-preview.mp3');
       this.fireworkAudio.volume = 0.6;
       this.fireworkAudio.loop = true;
     }
